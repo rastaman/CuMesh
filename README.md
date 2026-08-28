@@ -75,3 +75,18 @@ This package builds upon and integrates code from several excellent open-source 
 ## License
 
 [MIT License](LICENSE)
+## ROCm / HIP and quad remeshing
+
+This fork includes HIP builds (`2ef5f9d` lineage). The quad dual-contouring helpers
+(`reconstruct_mesh_dc_quad`, `remesh_narrow_band_dc_quad`, …) are pure Python and
+were synchronized from [visualbruno/CuMesh](https://github.com/visualbruno/CuMesh)
+for [ComfyUI-Trellis2](https://github.com/visualbruno/ComfyUI-Trellis2) compatibility.
+
+Run GPU tests (skip on CPU-only runners):
+
+```bash
+pip install -e ".[test]"
+pytest tests/ -v
+```
+
+See `docs/PR_QUAD_ROCM.md` and `ATTRIBUTION-QUAD-ROCM.md`.
